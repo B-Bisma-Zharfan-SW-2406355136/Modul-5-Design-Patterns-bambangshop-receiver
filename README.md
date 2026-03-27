@@ -61,12 +61,12 @@ You can install Postman via this website: https://www.postman.com/downloads/
 ## Mandatory Checklists (Subscriber)
 -   [ ] Clone https://gitlab.com/ichlaffterlalu/bambangshop-receiver to a new repository.
 -   **STAGE 1: Implement models and repositories**
-    -   [ ] Commit: `Create Notification model struct.`
-    -   [ ] Commit: `Create SubscriberRequest model struct.`
-    -   [ ] Commit: `Create Notification database and Notification repository struct skeleton.`
-    -   [ ] Commit: `Implement add function in Notification repository.`
-    -   [ ] Commit: `Implement list_all_as_string function in Notification repository.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
+    -   [x] Commit: `Create Notification model struct.`
+    -   [x] Commit: `Create SubscriberRequest model struct.`
+    -   [x] Commit: `Create Notification database and Notification repository struct skeleton.`
+    -   [x] Commit: `Implement add function in Notification repository.`
+    -   [x] Commit: `Implement list_all_as_string function in Notification repository.`
+    -   [x] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 3: Implement services and controllers**
     -   [ ] Commit: `Create Notification service struct skeleton.`
     -   [ ] Commit: `Implement subscribe function in Notification service.`
@@ -85,5 +85,29 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+<ol>
+    <li>
+    Dalam aplikasi web yang berjalan secara multi-threading, ada kemungkinan beberapa thread (proses) mencoba mengakses data statis NOTIFICATIONS secara bersamaan. Jika tidak disinkronisasi, hal ini akan memicu Data Race (tabrakan data) yang bisa membuat program crash. Oleh karena itu, kita membutuhkan "kunci" (lock).
+    <br>
+    <br>
+    Kita lebih memilih RwLock (Read-Write Lock) dibandingkan Mutex (Mutual Exclusion) karena karakteristik akses datanya:
+    <br>
+    <br>
+    <ul>
+        <li>Mutex sangat kaku: Ia hanya mengizinkan satu thread yang boleh mengakses data pada satu waktu, tidak peduli apakah thread itu cuma mau membaca atau mau menulis data. Jika ada 100 orang mau melihat notifikasi bersamaan, mereka harus mengantre satu per satu.</li>
+        <li>RwLock lebih cerdas dan fleksibel: Ia mengizinkan banyak thread pembaca (Reader) secara bersamaan, asalkan tidak ada yang sedang menulis. Namun, jika ada satu thread yang mau menulis/mengubah data (Writer), barulah ia akan mengunci akses untuk semua pihak sampai proses tulis selesai.</li>
+    </ul>
+    Karena dalam sistem Notifikasi frekuensi orang membaca daftar notifikasi jauh lebih banyak daripada membuat notifikasi baru, RwLock memberikan performa yang jauh lebih cepat dan tidak memblokir antrean pembaca (readers).
+    </li>
+    <br>
+    <li>
+    Hal ini dikarenakan prinsip utama bahasa Rust: Fearless Concurrency & Memory Safety.
+    Di Java, memodifikasi variabel static dari berbagai fungsi atau thread sangat mudah dilakukan, tetapi Java membebankan tanggung jawab keamanan pada programmer. Jika programmer lupa memasang sinkronisasi, akan terjadi bug yang sangat sulit dilacak.
+    <br>
+    Sebaliknya, Rust secara default melarang adanya Global Mutable State (Data global yang bisa diubah-ubah) tanpa pengamanan mutlak. Jika sebuah variabel static bisa diubah oleh banyak thread tanpa pelindung, compiler Rust akan langsung menolaknya (error saat kompilasi) untuk mencegah Data Race.
+    <br>
+    Selain itu, kita menggunakan macro lazy_static! karena variabel static di Rust wajib diinisialisasi pada saat compile-time dengan nilai yang konstan secara ukuran. Struktur data yang dinamis dan menyimpan datanya di Heap memory (seperti Vec atau DashMap) tidak bisa dikalkulasi ukurannya saat compile-time. lazy_static! memecahkan masalah ini dengan menunda proses pembuatan (initialization) variabel tersebut ke saat run-time, tepat ketika variabel tersebut dipanggil untuk pertama kalinya.
+    </li>
+</ol>
 
 #### Reflection Subscriber-2
