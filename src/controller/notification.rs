@@ -14,9 +14,9 @@ pub fn subscribe(product_type: String) -> Result<Json<SubscriberRequest>> {
 }
 
 #[get("/unsubscribe/<product_type>")]
-pub fn unsubscribe(product_type: String) -> Result<Json<SubscriberRequest>> {
-    return match NotificationService::unsubscribe(product_type) {
-        Ok(_) => Ok(Json::from(())),
+pub fn unsubscribe(product_type: &str) -> Result<Json<SubscriberRequest>> {
+    return match NotificationService::unsubscribe(product_type.to_string()) {
+        Ok(f) => Ok(Json::from(f)),
         Err(e) => Err(e),
     };
 }
@@ -24,7 +24,7 @@ pub fn unsubscribe(product_type: String) -> Result<Json<SubscriberRequest>> {
 #[post("/receive", data = "<notification>")]
 pub fn receive(notification: Json<Notification>) -> Result<Json<Notification>> {
     return match NotificationService::receive_notification(notification.into_inner()) {
-        Ok(_) => Ok(Json::from(())),
+        Ok(f) => Ok(Json::from(f)),
         Err(e) => Err(e),
     };
 }

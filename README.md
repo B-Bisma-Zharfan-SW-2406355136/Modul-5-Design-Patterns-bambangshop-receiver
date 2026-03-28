@@ -68,16 +68,16 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [x] Commit: `Implement list_all_as_string function in Notification repository.`
     -   [x] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 2: Implement services and controllers**
-    -   [ ] Commit: `Create Notification service struct skeleton.`
-    -   [ ] Commit: `Implement subscribe function in Notification service.`
-    -   [ ] Commit: `Implement subscribe function in Notification controller.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification service.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification controller.`
-    -   [ ] Commit: `Implement receive_notification function in Notification service.`
-    -   [ ] Commit: `Implement receive function in Notification controller.`
-    -   [ ] Commit: `Implement list_messages function in Notification service.`
-    -   [ ] Commit: `Implement list function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
+    -   [x] Commit: `Create Notification service struct skeleton.`
+    -   [x] Commit: `Implement subscribe function in Notification service.`
+    -   [x] Commit: `Implement subscribe function in Notification controller.`
+    -   [x] Commit: `Implement unsubscribe function in Notification service.`
+    -   [x] Commit: `Implement unsubscribe function in Notification controller.`
+    -   [x] Commit: `Implement receive_notification function in Notification service.`
+    -   [x] Commit: `Implement receive function in Notification controller.`
+    -   [x] Commit: `Implement list_messages function in Notification service.`
+    -   [x] Commit: `Implement list function in Notification controller.`
+    -   [x] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -111,3 +111,21 @@ This is the place for you to write reflections:
 </ol>
 
 #### Reflection Subscriber-2
+
+<ol>
+    <li>
+    Untuk bagian lain seperti lib.rs, main.rs, sebelumnya saya belum mengeksplorasi lebih dalam karena saya fokus pada bagian yang wajib diimplementasikan. Namun, setelah saya menyelesaikan implementasi wajib, saya melihat-lihat bagian lain dan menemukan bahwa lib.rs berisi deklarasi modul dan main.rs berisi setup aplikasi Rocket. Saya merasa bahwa struktur ini cukup standar untuk aplikasi web di Rust, jadi saya tidak terlalu kesulitan untuk memahaminya.
+    <br>
+    lib.rs berfungsi sebagai titik masuk untuk mendeklarasikan modul-modul yang ada di dalam proyek, sehingga memudahkan kita untuk mengorganisasi kode. Sedangkan main.rs berfungsi untuk menjalankan aplikasi, di mana kita bisa melihat bagaimana Rocket diinisialisasi dan endpoint-endpoint apa saja yang didaftarkan.
+    </li>
+    <br>
+    <li>
+    Menambah banyak Receiver sangat mudah. Hanya tinggal menjalankan aplikasinya, lakukan subscribe, dan Publisher akan otomatis menambahkannya ke daftarnya tanpa perlu mengubah kode Publisher sama sekali.
+    <br>
+    Tapi, menambah banyak aplikasi Main (Publisher) saat ini SULIT. Karena data subscriber kita simpan di memori komputer masing-masing (in-memory lewat lazy_static). Kalau ada 2 aplikasi Main, Main A tidak tahu daftar subscriber yang ada di Main B. Kita butuh database beneran (seperti PostgreSQL) atau Message Broker (seperti RabbitMQ) untuk menyambungkan mereka berdua.
+    </li>
+    <br>
+    <li>
+    Saya sendiri belum pernah membuat test sendiri di postman, jadi saya belum bisa memberikan jawaban yang pasti. Namun, saya rasa membuat test di postman cukup mudah karena kita bisa langsung menulis skrip JavaScript untuk memeriksa respons dari API setelah melakukan request. Kita bisa menggunakan fitur "Tests" di Postman untuk menulis skrip yang akan dijalankan setelah menerima respons, sehingga kita bisa memverifikasi apakah API bekerja sesuai dengan yang diharapkan.
+    </li>
+</ol>
