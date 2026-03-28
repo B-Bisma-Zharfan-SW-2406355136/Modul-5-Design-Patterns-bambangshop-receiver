@@ -53,4 +53,40 @@ impl NotificationService{
             )),
         };
     }
+
+    pub fn unsubscribe(product_type: String) -> Result<()> {
+        let product_type_clone = product_type.clone();
+        return thread::spawn(move || Self::unsubscribe_request(product_type_clone))
+            .join().unwrap();
+    }
+
+    #[tokio::main]
+    async fn unsubscribe_request(product_type: String) -> Result<()> {
+        let product_type_upper: String = product_type.to_uppercase();
+        let product_type_str: &str = product_type_upper.as_str();
+        let notification_receiver_url: String = format!("{}/receive", 
+            APP_CONFIG.get_instance_root_url());
+        let request_url: String = format!("{}/notification/unsubscribe/{}?url={}", 
+            APP_CONFIG.get_publisher_root_url(), product_type_str, notification_receiver_url);
+        let request = REQWEST_CLIENT
+            .post(request_url.clone())
+            .header("Content-Type", "application/json")
+            .header("Accept", "application/json")
+            .send().await;
+        log::warn_!("Sent unsubscribe request to: {}", request_url);
+
+        return match request {
+            Ok(_) => match f.json::<SubscriberRequest>().await {
+                Ok(_) => Ok(()),
+                Err(e) => Err(compose_error_response(
+                    Status::NotFound,
+                    String::from("Already unsubscribed to the topic.")
+                )),
+            },
+            Err(e) => Err(compose_error_response(
+                Status::NotFound,
+                e.to_string(),
+            )),
+        };
+    }
 }
